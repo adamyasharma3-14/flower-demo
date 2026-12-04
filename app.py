@@ -27,8 +27,10 @@ tf = T.Compose([T.Resize(256), T.CenterCrop(224), T.ToTensor(),
 
 st.title("Flower Classifier (ResNet-18, fine-tuned)")
 up = st.file_uploader("Upload a flower photo", type=["jpg", "jpeg", "png"])
-if up:
-    img = Image.open(up).convert("RGB")
+cam = st.camera_input("Or take a photo")
+src = up or cam
+if src:
+    img = Image.open(src).convert("RGB")    
     st.image(img, width=300)
     with torch.no_grad():
         p = torch.softmax(model(tf(img).unsqueeze(0)), 1)[0]
